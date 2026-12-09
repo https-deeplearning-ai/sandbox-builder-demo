@@ -36,8 +36,7 @@ const MEMES: &[Asset] = &[
 
 /// The lab proxy may serve the app under a path prefix, so a request is
 /// routed by its last path segment and never by its full path.
-fn route(target: &str) -> Option<&'static Asset> {
-    let path = target.split(['?', '#']).next().unwrap_or("");
+fn route(path: &str) -> Option<&'static Asset> {
     let last = path.trim_end_matches('/').rsplit('/').next().unwrap_or("");
     if last == HEALTH.name || path.contains("/api/") {
         return Some(&HEALTH);
@@ -76,15 +75,17 @@ fn handle(mut stream: TcpStream) -> io::Result<()> {
 
     let mut parts = request_line.split_whitespace();
     let (method, target) = (parts.next().unwrap_or(""), parts.next().unwrap_or(""));
+    // The query string can carry the lab's access token, so it never reaches the log.
+    let path = target.split(['?', '#']).next().unwrap_or("");
     let asset = match method {
-        "GET" | "HEAD" => route(target),
+        "GET" | "HEAD" => route(path),
         _ => {
-            println!("{method} {target} -> 405");
+            println!("{method} {path} -> 405");
             return respond(&mut stream, "405 Method Not Allowed", None, false);
         }
     };
     let status = if asset.is_some() { "200 OK" } else { "404 Not Found" };
-    println!("{method} {target} -> {}", &status[..3]);
+    println!("{method} {path} -> {}", &status[..3]);
     respond(&mut stream, status, asset, method == "HEAD")
 }
 
@@ -123,8 +124,7 @@ mod tests {
     #[test]
     fn serves_index_at_root_and_under_a_prefix() {
         assert_eq!(name("/"), Some("index.html"));
-        assert_eq!(name("/?token=abc"), Some("index.html"));
-        assert_eq!(name("/lab/123/"), Some("index.html"));
+                assert_eq!(name("/lab/123/"), Some("index.html"));
         assert_eq!(name("/index.html"), Some("index.html"));
     }
 
@@ -138,7 +138,7 @@ mod tests {
     #[test]
     fn serves_memes_by_file_name_under_any_prefix() {
         assert_eq!(name("/memes/borrow-checker.svg"), Some("borrow-checker.svg"));
-        assert_eq!(name("/lab/123/memes/target-dir.svg?v=1"), Some("target-dir.svg"));
+        assert_eq!(name("/lab/123/memes/target-dir.svg"), Some("target-dir.svg"));
     }
 
     #[test]
