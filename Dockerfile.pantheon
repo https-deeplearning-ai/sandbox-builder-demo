@@ -1,0 +1,15 @@
+FROM public.ecr.aws/docker/library/rust:1-slim-bookworm AS build
+WORKDIR /src
+COPY ./works/ .
+RUN cargo build --release --locked
+
+FROM public.ecr.aws/docker/library/debian:bookworm-slim
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl ca-certificates && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --uid 1000 --create-home app
+COPY --from=build /src/target/release/rust-hello-memes /usr/local/bin/rust-hello-memes
+USER 1000:1000
+ENV PORT=8888
+EXPOSE 8888
+CMD ["rust-hello-memes"]

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello, world! (from Rust)</title>
+<style>
+  :root { color-scheme: light dark; --rust: #ce422b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: Canvas; color: CanvasText; }
+  header { padding: 3rem 1.5rem 2rem; text-align: center; }
+  h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -0.03em; }
+  h1 span { color: var(--rust); }
+  header p { margin: 0.75rem 0 0; font-size: 1.1rem; opacity: 0.75; }
+  code { font-family: ui-monospace, monospace; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+  figure { margin: 0; border: 1px solid color-mix(in srgb, CanvasText 15%, transparent); border-radius: 12px; overflow: hidden; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  figcaption { padding: 0.75rem 1rem; font-size: 0.9rem; opacity: 0.8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hello, <span>world!</span></h1>
+  <p>Served by a dependency-free Rust binary. <code>cargo run</code> and vibes.</p>
+</header>
+<main>
+  <figure><img src="memes/borrow-checker.svg" alt="Me: it compiles in my head. Borrow checker: no."><figcaption>The borrow checker has entered the chat.</figcaption></figure>
+  <figure><img src="memes/release-build.svg" alt="cargo build --release. See you after coffee."><figcaption>Compile times build character.</figcaption></figure>
+  <figure><img src="memes/unwrap-in-prod.svg" alt="Calls .unwrap() in prod. Panicked at 3 AM."><figcaption>It was Some(value) on my machine.</figcaption></figure>
+  <figure><img src="memes/target-dir.svg" alt="Hello world: 12 lines. target/ directory: 4 GB."><figcaption>Disk space is a social construct.</figcaption></figure>
+</main>
+</body>
+</html>
